@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AmbesaSql.Data.Standalone.Tests/AmbesaSql.Data.Standalone.Tests.csproj" />
+  <Project Path="AmbesaSql.Data/AmbesaSql.Data.csproj" />
+</Solution>

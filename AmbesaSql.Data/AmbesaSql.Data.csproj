@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>AmbesaSql.Data</PackageId>
+		<Version>1.0.0</Version>
+		<Title>AmbesaSQL® ADO.NET provider</Title>
+		<Authors>Sergi Ortiz Gómez</Authors>
+		<Copyright>© 2026 Sergi Ortiz Gómez. AmbesaSQL® is a registered trademark.</Copyright>
+		<Description>The ADO.NET provider of AmbesaSQL®, the SQL database that returns complete objects as nested JSON: connection, command, reader, transaction and data source, for AmbesaSQL® Server or for the engine inside the application.</Description>
+		<PackageTags>ambesasql sql database json ado.net ado provider</PackageTags>
+		<PackageProjectUrl>https://ambesasql.com</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/ambesasql/ambesasql-data</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageLicenseFile>EULA.txt</PackageLicenseFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" Visible="false" />
+		<None Include="..\EULA.txt;..\EULA.en.txt" Pack="true" PackagePath="\" Visible="false" />
+		<None Include="icon.png" Pack="true" PackagePath="\" Visible="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AmbesaSql.Client" Version="1.0.0" />
+		<PackageReference Include="AmbesaSql.Objects" Version="1.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="System.Data" />
+		<Using Include="System.Data.Common" />
+		<Using Include="AmbesaSql.Entities.Exceptions" />
+		<Using Include="AmbesaSql.Entities.Interfaces.SQL" />
+		<Using Include="AmbesaSql.Entities.Sql" />
+		<Using Include="AmbesaSql.Objects" />
+	</ItemGroup>
+
+</Project>
